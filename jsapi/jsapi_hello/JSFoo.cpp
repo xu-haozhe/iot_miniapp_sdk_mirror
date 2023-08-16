@@ -1,8 +1,5 @@
 #include "jqutil_v2/jqutil.h"
-#include "utils/PathUtil.h"
-#include  <ulog/ulog.h>
-
-#define TAG "JSAPIHello"
+// #include "utils/PathUtil.h"
 
 using namespace jqutil_v2;
 
@@ -24,8 +21,6 @@ public:
     // wifi 扫描&通知机制
     void scanWifi(JQAsyncInfo &info)
     {
-        LOGD(TAG, "JSFooWifi::scanWifi");
-
         // 模拟通知 JS 空间扫描结果
         Bson::array result;
         result.push_back("ssid0");
@@ -41,19 +36,18 @@ void JSFoo::joinPath(JQFunctionInfo &info)
 {
     JSContext *ctx = info.GetContext();
     std::vector<std::string> slices;
-    LOGD(TAG, "JSFoo::joinPath");
 
     for (unsigned idx=0; idx < info.Length(); idx++) {
         slices.push_back(JQString(ctx, info[idx]).getString());
     }
 
-    info.GetReturnValue().Set(JQuick::pathjoin(slices));
+    // info.GetReturnValue().Set(JQuick::pathjoin(slices));
 }
 
 void JSFoo::readFile(JQAsyncInfo &info)
 {
     std::string path = info[0].string_value();
-    LOGD(TAG, "JSFoo::readFile path: %s", path.c_str());
+    printf("JSFoo::readFile path: %s\n", path.c_str());
     // read file from disk
     std::string content = "abcd1234";
     info.post(content);
@@ -64,7 +58,7 @@ void JSFoo::requestHttp(JQAsyncInfo &info)
     static bool mockError = false;
 
     std::string url = info[0].string_value();
-    LOGD(TAG, "JSFoo::requestHttp url: %s\n", url.c_str());
+    printf("JSFoo::requestHttp url: %s\n", url.c_str());
 
     if (mockError) {
         // 模拟请求错误

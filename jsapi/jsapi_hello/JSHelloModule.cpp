@@ -25,7 +25,7 @@ DEF_MODULE_LOAD_FUNC_EXPORT(hello, module_init, exportList)
 
 }  // namespace hello
 
-extern "C" void register_hello_jsapi()
+void register_hello_jsapi()
 {
     registerCModuleLoader("hello", &hello::hello_module_load);
 }
